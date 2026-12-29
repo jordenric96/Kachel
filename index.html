@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kachels Van den Berge | Haarden, Kachels & Maatwerk in Buizingen</title>
+  <meta name="description" content="Ontdek tijdloze houthaarden, gashaarden, speksteenkachels en HOXTER CV-haarden in onze showroom te Buizingen. Totaalplaatsing, rookkanalen en onderhoud." />
+
+  <!-- Google Fonts: Cormorant Garamond (architecturale serif) & Plus Jakarta Sans (strakke UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: {
+              950: '#141210',
+              900: '#1C1917',
+              800: '#272320',
+              700: '#3A3430',
+            },
+            limestone: {
+              50: '#FAF8F5',
+              100: '#F7F4EF',
+              200: '#EFEAE2',
+              300: '#E2D9CC',
+            },
+            bronze: {
+              400: '#D49A6A',
+              500: '#B87A4B',
+              600: '#9A6238',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtiele architecturale verfijning */
+    body {
+      background-color: #F7F4EF;
+      color: #1C1917;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Foto-container met elegante fallback-achtergrond zolang lokale foto's nog niet zijn toegevoegd */
+    .arch-photo-frame {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 75% 25%, #342B24 0%, #1C1917 55%, #12100E 100%);
+    }
+
+    .arch-photo-frame img {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .group:hover .arch-photo-frame img {
+      transform: scale(1.04);
+    }
+
+    /* Foto-label badge voor ontwikkelaar (standaard verborgen) */
+    .photo-filename-badge {
+      display: none;
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 30;
+      background: rgba(20, 18, 16, 0.88);
+      color: #D49A6A;
+      border: 1px solid rgba(212, 154, 106, 0.45);
+      backdrop-filter: blur(6px);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    body.show-photo-labels .photo-filename-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Zachte modal-overgang */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-limestone-100 text-charcoal-900 selection:bg-bronze-500/20 selection:text-charcoal-950 overflow-x-hidden">
+
+  <!-- ==================== 1. VERFIJNDE TOP-MELDINGBALK (VERVANGT OUDE TUSSENPAGINA) ==================== -->
+  <div id="top-announcement" class="bg-charcoal-950 text-limestone-200 border-b border-white/10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-bronze-400"></span>
+        <p data-i18n="topNotice" class="text-limestone-200/90 font-light tracking-wide">
+          Showroom Buizingen open van dinsdag t.e.m. zaterdag &nbsp;•&nbsp; Onderhoud gas- &amp; pelletkachels: april t.e.m. september
+        </p>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="tel:023568086" class="hidden sm:inline-flex items-center gap-1.5 text-bronze-400 hover:text-limestone-50 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+          <span>02/356.80.86</span>
+        </a>
+        <button onclick="document.getElementById('top-announcement').style.display='none'" aria-label="Sluit melding" class="text-limestone-200/60 hover:text-white p-1 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. STICKY ARCHITECTURALE HEADER + MEGA-MENU ==================== -->
+  <header class="sticky top-0 z-40 bg-limestone-100/95 backdrop-blur-md border-b border-charcoal-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Minimalistisch Tekstlogo -->
+        <a href="#" class="flex flex-col group">
+          <span class="font-serif text-xl sm:text-2xl tracking-[0.14em] font-semibold text-charcoal-950 leading-none">
+            KACHELS VAN DEN BERGE
+          </span>
+          <span class="text-[10px] tracking-[0.32em] uppercase text-bronze-600 mt-1 font-medium">
+            Buizingen
+          </span>
+        </a>
+
+        <!-- Desktop Navigatie (5 rustige hoofdmenu-items) -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-charcoal-800">
+
+          <!-- 1. COLLECTIE (Mega-Menu) -->
+          <div class="relative group py-7">
+            <button type="button" class="inline-flex items-center gap-1.5 hover:text-bronze-600 transition-colors">
+              <span data-i18n="navCollection">Collectie</span>
+              <svg class="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+            </button>
+
+            <!-- Mega-Menu Panel -->
+            <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full w-[860px] pt-1">
+              <div class="bg-limestone-50 border border-charcoal-900/10 rounded-xl shadow-2xl shadow-charcoal-950/10 p-8 grid grid-cols-12 gap-8">
+                <!-- Kolom 1: Vuur & Sfeer -->
+                <div class="col-span-3 space-y-3">
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-bronze-600 font-semibold pb-2 border-b border-charcoal-900/10" data-i18n="megaCol1">Vuur &amp; Sfeer</p>
+                  <ul class="space-y-2.5 text-sm text-charcoal-800">
+                    <li><button onclick="openConceptModal('Houthaarden', 'Volledig overzicht van inbouw- en vrijstaande houthaarden met strakke maatwerkomkasting, rendementstabellen en fotogalerij.')" class="hover:text-bronze-600 transition-colors text-left">Houthaarden</button></li>
+                    <li><button onclick="openConceptModal('Gashaarden', 'Collectie gesloten gashaarden (front, hoek, driezijdig en doorkijk) met bediening via app, technische fiches en inspiratiefoto\'s.')" class="hover:text-bronze-600 transition-colors text-left">Gashaarden</button></li>
+                    <li><button onclick="openConceptModal('Elektrische haarden', 'Realistische waterdamp- en LED-haarden zonder rookkanaal, ideaal voor appartementen en energiezuinige nieuwbouw.')" class="hover:text-bronze-600 transition-colors text-left">Elektrische haarden</button></li>
+                    <li><button onclick="openConceptModal('Bio-ethanol haarden', 'Architecturale sfeerhaarden op bio-ethanol zonder schouw, beschikbaar als inbouw- of vrijstaand ontwerp.')" class="hover:text-bronze-600 transition-colors text-left">Bio-ethanol haarden</button></li>
+                  </ul>
+                </div>
+
+                <!-- Kolom 2: Kachels & Rendement -->
+                <div class="col-span-3 space-y-3">
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-bronze-600 font-semibold pb-2 border-b border-charcoal-900/10" data-i18n="megaCol2">Kachels &amp; Rendement</p>
+                  <ul class="space-y-2.5 text-sm text-charcoal-800">
+                    <li><button onclick="openConceptModal('Hout- & Pelletkachels', 'Hoogrendement hout- en pelletkachels van Europese topmerken, inclusief stilte-modellen en automatische regeling.')" class="hover:text-bronze-600 transition-colors text-left">Hout- &amp; Pelletkachels</button></li>
+                    <li><button onclick="openConceptModal('Speksteenkachels', 'Massieve accumulatiekachels die tot 24 uur lang zachte stralingswarmte afgeven met minimaal houtverbruik.')" class="hover:text-bronze-600 transition-colors text-left">Speksteenkachels</button></li>
+                    <li><button onclick="openConceptModal('CV-Haarden HOXTER', 'Detailpagina over HOXTER watervoerende haarden die uw centrale verwarming en sanitair warm water ondersteunen.')" class="hover:text-bronze-600 transition-colors text-left">CV-Haarden HOXTER</button></li>
+                  </ul>
+                </div>
+
+                <!-- Kolom 3: Buiten & Techniek -->
+                <div class="col-span-3 space-y-3">
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-bronze-600 font-semibold pb-2 border-b border-charcoal-900/10" data-i18n="megaCol3">Buiten &amp; Techniek</p>
+                  <ul class="space-y-2.5 text-sm text-charcoal-800">
+                    <li><button onclick="openConceptModal('Outdoor haarden', 'Buitenhaarden, vuurtafels en terrashaarden om het hele jaar door sfeervol buiten te genieten.')" class="hover:text-bronze-600 transition-colors text-left">Outdoor haarden</button></li>
+                    <li><button onclick="openConceptModal('Inox rookkanalen', 'Dubbelwandige en flexibele inox rookkanalen volgens de strengste veiligheids- en keuringsnormen.')" class="hover:text-bronze-600 transition-colors text-left">Inox rookkanalen</button></li>
+                    <li><button onclick="openConceptModal('Fijnstoffilter Oekotube', 'Elektrostatische fijnstoffilters voor een drastische vermindering van uitstoot bij houtverwarming.')" class="hover:text-bronze-600 transition-colors text-left">Fijnstoffilter Oekotube</button></li>
+                    <li><button onclick="openConceptModal('Pellets & Logmatic houtkliever', 'Kwaliteitspellets (DINplus/ENplus) en de originele Logmatic houtkliever, direct af te halen in Buizingen.')" class="hover:text-bronze-600 transition-colors text-left">Pellets &amp; Logmatic</button></li>
+                  </ul>
+                </div>
+
+                <!-- Uitgelichte Kaart Rechts -->
+                <div class="col-span-3 bg-charcoal-950 text-limestone-100 rounded-lg p-5 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-bronze-400 font-semibold">Advies op maat</span>
+                    <h4 class="font-serif text-xl text-white mt-2 leading-snug">Hulp nodig bij kiezen?</h4>
+                    <p class="text-xs text-limestone-200/75 mt-2 leading-relaxed">Beantwoord 4 korte vragen en ontvang persoonlijk haardadvies voor uw woning.</p>
+                  </div>
+                  <a href="#wizard" class="mt-4 inline-flex items-center justify-center gap-2 bg-bronze-500 hover:bg-bronze-400 text-white text-xs font-medium py-2.5 px-3 rounded-md transition-colors">
+                    <span>Start de Haard-wijzer</span>
+                    <span>&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. DIENSTEN (Dropdown) -->
+          <div class="relative group py-7">
+            <button type="button" class="inline-flex items-center gap-1.5 hover:text-bronze-600 transition-colors">
+              <span data-i18n="navServices">Diensten</span>
+              <svg class="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+            </button>
+            <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full w-64 pt-1">
+              <div class="bg-limestone-50 border border-charcoal-900/10 rounded-xl shadow-xl p-3 space-y-1">
+                <button onclick="openConceptModal('Maatwerk & Plaatsing', 'Van 3D-ontwerp en afbraak tot maatwerkomkasting in natuursteen of gyproc en perfecte oplevering door ons eigen team.')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-limestone-200/70 transition-colors">
+                  <div class="text-sm font-medium text-charcoal-900">Maatwerk &amp; Plaatsing</div>
+                  <div class="text-xs text-charcoal-700/75">Eigen plaatsingsdienst van A tot Z</div>
+                </button>
+                <a href="#onderhoud" class="block px-3 py-2.5 rounded-lg hover:bg-limestone-200/70 transition-colors">
+                  <div class="text-sm font-medium text-charcoal-900">Onderhoud Gas &amp; Pellets</div>
+                  <div class="text-xs text-charcoal-700/75">Seizoensplanning april t.e.m. september</div>
+                </a>
+                <button onclick="openConceptModal('Rookkanalen & EPC-advies', 'Technisch advies over schouwrenovatie, dubbelwandige inox rookkanalen en de exacte impact van uw haard op het EPC-label.')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-limestone-200/70 transition-colors">
+                  <div class="text-sm font-medium text-charcoal-900">Rookkanalen &amp; EPC-advies</div>
+                  <div class="text-xs text-charcoal-700/75">Veiligheid, normering &amp; energieprestatie</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. REALISATIES -->
+          <a href="#realisaties" data-i18n="navProjects" class="hover:text-bronze-600 transition-colors">Realisaties</a>
+
+          <!-- 4. OUTLET (met bronzen stipje) -->
+          <a href="#outlet" class="inline-flex items-center gap-1.5 hover:text-bronze-600 transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-bronze-500"></span>
+            <span data-i18n="navOutlet">Outlet</span>
+          </a>
+
+          <!-- 5. SHOWROOM (Dropdown) -->
+          <div class="relative group py-7">
+            <button type="button" class="inline-flex items-center gap-1.5 hover:text-bronze-600 transition-colors">
+              <span data-i18n="navShowroom">Showroom</span>
+              <svg class="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+            </button>
+            <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute right-0 top-full w-56 pt-1">
+              <div class="bg-limestone-50 border border-charcoal-900/10 rounded-xl shadow-xl p-2 space-y-0.5">
+                <button onclick="openConceptModal('Over Kachels Van den Berge', 'Het verhaal achter onze familiezaak in Buizingen, ons team, onze werkplaats en onze selectie aan Europese topmerken.')" class="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-limestone-200/70 transition-colors">Over ons</button>
+                <a href="#kennis" class="block px-3 py-2 rounded-lg text-sm hover:bg-limestone-200/70 transition-colors">Nieuws &amp; EPC-info</a>
+                <a href="#contact" class="block px-3 py-2 rounded-lg text-sm hover:bg-limestone-200/70 transition-colors">Contact &amp; Route</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Rechts: NL | FR schakelaar + Bronzen Afspraak-knop -->
+        <div class="hidden lg:flex items-center gap-5">
+          <div class="flex items-center text-xs font-medium border border-charcoal-900/15 rounded-full p-0.5 bg-limestone-200/50">
+            <button id="lang-nl" onclick="setLanguage('nl')" class="px-2.5 py-1 rounded-full bg-charcoal-950 text-white transition-colors">NL</button>
+            <button id="lang-fr" onclick="setLanguage('fr')" class="px-2.5 py-1 rounded-full text-charcoal-700 hover:text-charcoal-950 transition-colors">FR</button>
+          </div>
+          <a href="#wizard" data-i18n="navCta" class="bg-bronze-500 hover:bg-bronze-600 text-white text-xs uppercase tracking-[0.14em] font-medium px-5 py-3 rounded-lg transition-colors shadow-sm">
+            Afspraak maken
+          </a>
+        </div>
+
+        <!-- Mobiele knoppen (Taal + Hamburger) -->
+        <div class="flex lg:hidden items-center gap-3">
+          <div class="flex items-center text-[11px] font-medium border border-charcoal-900/15 rounded-full p-0.5">
+            <button id="lang-nl-m" onclick="setLanguage('nl')" class="px-2 py-1 rounded-full bg-charcoal-950 text-white">NL</button>
+            <button id="lang-fr-m" onclick="setLanguage('fr')" class="px-2 py-1 rounded-full text-charcoal-700">FR</button>
+          </div>
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu openen" class="p-2.5 rounded-lg border border-charcoal-900/15 text-charcoal-900">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobiel Uitklapmenu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-limestone-50 border-t border-charcoal-900/10 max-h-[80vh] overflow-y-auto">
+      <div class="px-5 py-6 space-y-4">
+        <!-- Uitklapbare Collectie -->
+        <div class="border-b border-charcoal-900/10 pb-3">
+          <button onclick="document.getElementById('mob-col').classList.toggle('hidden')" class="w-full flex items-center justify-between text-base font-medium text-charcoal-950 py-1">
+            <span data-i18n="navCollection">Collectie</span>
+            <svg class="w-4 h-4 text-bronze-600" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="mob-col" class="hidden pt-3 pl-3 space-y-2 text-sm text-charcoal-700">
+            <button onclick="toggleMobileMenu(); openConceptModal('Houthaarden', 'Volledig overzicht van inbouw- en vrijstaande houthaarden met maatwerkomkasting.')" class="block py-1">Houthaarden</button>
+            <button onclick="toggleMobileMenu(); openConceptModal('Gashaarden', 'Collectie gesloten gashaarden met moderne bediening en technische fiches.')" class="block py-1">Gashaarden</button>
+            <button onclick="toggleMobileMenu(); openConceptModal('Speksteenkachels', 'Massieve accumulatiekachels voor langdurige stralingswarmte.')" class="block py-1">Kachels &amp; Speksteenkachels</button>
+            <button onclick="toggleMobileMenu(); openConceptModal('Elektrische & Bio-ethanol haarden', 'Sfeerhaarden zonder rookkanaal voor elk interieur.')" class="block py-1">Elektrisch &amp; Bio-ethanol</button>
+            <button onclick="toggleMobileMenu(); openConceptModal('CV-Haarden HOXTER', 'Watervoerende haarden aangesloten op uw centrale verwarming.')" class="block py-1">CV-Haarden HOXTER</button>
+            <button onclick="toggleMobileMenu(); openConceptModal('Outdoor, Rookkanalen & Oekotube', 'Buitenhaarden, inox rookkanalen en fijnstoffilters.')" class="block py-1">Outdoor &amp; Techniek</button>
+          </div>
+        </div>
+
+        <a href="#onderhoud" onclick="toggleMobileMenu()" class="block text-base font-medium text-charcoal-950 py-1 border-b border-charcoal-900/10 pb-3">Onderhoud &amp; Diensten</a>
+        <a href="#realisaties" onclick="toggleMobileMenu()" class="block text-base font-medium text-charcoal-950 py-1 border-b border-charcoal-900/10 pb-3">Realisaties</a>
+        <a href="#outlet" onclick="toggleMobileMenu()" class="flex items-center gap-2 text-base font-medium text-charcoal-950 py-1 border-b border-charcoal-900/10 pb-3">
+          <span class="w-2 h-2 rounded-full bg-bronze-500"></span> Outletshop
+        </a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block text-base font-medium text-charcoal-950 py-1 pb-2">Showroom &amp; Contact</a>
+
+        <a href="#wizard" onclick="toggleMobileMenu()" class="block w-full text-center bg-bronze-500 text-white text-xs uppercase tracking-[0.14em] font-medium py-3.5 rounded-lg">
+          Afspraak maken
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== 3. HERO-SECTIE ==================== -->
+    <section class="relative bg-charcoal-950 text-limestone-100 overflow-hidden">
+      <!-- Achtergrondfoto met fallback + donkere architecturale gradient overlay -->
+      <div class="arch-photo-frame absolute inset-0">
+        <span class="photo-filename-badge">images/hero-haard.jpg</span>
+        <!-- Subtiele SVG-lijnkunst fallback voor hero -->
+        <svg class="absolute right-0 bottom-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 1200 700" fill="none" preserveAspectRatio="xMidYMid slice">
+          <rect x="640" y="180" width="460" height="290" stroke="#D49A6A" stroke-width="1"/>
+          <rect x="670" y="210" width="400" height="230" stroke="#D49A6A" stroke-width="0.6" stroke-dasharray="4 4"/>
+          <path d="M870 400 C845 360 855 315 885 280 C875 320 905 335 900 375 C915 355 925 325 918 300 C945 335 935 385 905 405" stroke="#D49A6A" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="600" y1="510" x2="1140" y2="510" stroke="#D49A6A" stroke-width="0.75" opacity="0.5"/>
+        </svg>
+        <img src="images/hero-haard.jpg" alt="Strakke inbouwhaard op maat door Kachels Van den Berge" onerror="this.style.opacity='0'" />
+        <div class="absolute inset-0 z-20 bg-gradient-to-r from-charcoal-950 via-charcoal-950/85 to-charcoal-950/35"></div>
+      </div>
+
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-40">
+        <div class="max-w-2xl">
+          <p data-i18n="heroLabel" class="text-[11px] uppercase tracking-[0.28em] text-bronze-400 font-medium mb-6">
+            Showroom Buizingen &nbsp;&bull;&nbsp; Sinds generaties vakmanschap
+          </p>
+          <h1 data-i18n="heroTitle" class="font-serif text-4xl sm:text-6xl lg:text-[68px] font-normal text-white leading-[1.06] tracking-tight">
+            Tijdloze warmte, op maat van uw interieur.
+          </h1>
+          <p data-i18n="heroDesc" class="mt-6 text-base sm:text-lg text-limestone-200/80 font-light leading-relaxed max-w-xl">
+            Van minimalistische hout- en gashaarden tot accumulerende speksteenkachels en HOXTER CV-haarden. Wij begeleiden uw project van eerste schets en rookkanaal tot piekfijne oplevering.
+          </p>
+          <div class="mt-10 flex flex-col sm:flex-row gap-4">
+            <a href="#wizard" data-i18n="heroBtn1" class="inline-flex items-center justify-center gap-2.5 bg-bronze-500 hover:bg-bronze-400 text-white text-xs uppercase tracking-[0.16em] font-medium px-7 py-4 rounded-lg transition-colors">
+              <span>Stel uw droomhaard samen</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="#collectie" data-i18n="heroBtn2" class="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-bronze-400 text-limestone-100 hover:text-white text-xs uppercase tracking-[0.16em] font-medium px-7 py-4 rounded-lg transition-colors backdrop-blur-sm">
+              Verken de collectie
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. VERTROUWENSBALK ==================== -->
+    <section class="bg-limestone-200/70 border-b border-charcoal-900/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="flex items-start gap-4">
+            <div class="p-2.5 rounded-lg bg-limestone-50 border border-charcoal-900/10 text-bronze-600 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-charcoal-950">Eigen showroom in Buizingen</h3>
+              <p class="text-xs text-charcoal-700 mt-1 leading-relaxed">Brandende opstellingen en persoonlijk advies op de Alsembergsesteenweg.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="p-2.5 rounded-lg bg-limestone-50 border border-charcoal-900/10 text-bronze-600 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085"/></svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-charcoal-950">Totaalplaatsing &amp; Inox</h3>
+              <p class="text-xs text-charcoal-700 mt-1 leading-relaxed">Eigen vakmannen voor maatwerkomkasting en gecertificeerde rookkanalen.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="p-2.5 rounded-lg bg-limestone-50 border border-charcoal-900/10 text-bronze-600 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/></svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-charcoal-950">Onderhoud gas &amp; pellets</h3>
+              <p class="text-xs text-charcoal-700 mt-1 leading-relaxed">Professioneel nazicht en reiniging van april t.e.m. september.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="p-2.5 rounded-lg bg-limestone-50 border border-charcoal-900/10 text-bronze-600 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/></svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-charcoal-950">Topmerken &amp; duurzaamheid</h3>
+              <p class="text-xs text-charcoal-700 mt-1 leading-relaxed">Verdeler van o.a. HOXTER CV-haarden en Oekotube fijnstoffilters.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. COLLECTIE-OVERZICHT (EDITORIAL GRID) ==================== -->
+    <section id="collectie" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div class="max-w-xl">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-bronze-600 font-semibold mb-3" data-i18n="colLabel">Onze Collectie</p>
+            <h2 data-i18n="colTitle" class="font-serif text-3xl sm:text-5xl text-charcoal-950 leading-tight">
+              Vuurarchitectuur voor elke woonstijl
+            </h2>
+          </div>
+          <p class="text-sm text-charcoal-700 max-w-sm leading-relaxed">
+            Geen onoverzichtelijke catalogus, maar zes heldere werelden. Klik op een categorie om een voorvertoning van de detailpagina te bekijken.
+          </p>
+        </div>
+
+        <!-- 6 Architecturale Kaarten -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+          <!-- Kaart 1: Houthaarden (breed) -->
+          <div onclick="openConceptModal('Houthaarden', 'Op deze pagina tonen we uw volledige gamma inbouw-, liftdeur- en doorkijkhouthaarden met rendement, EPC-voordelen, topmerken en inspiratiefoto\'s.')" class="group cursor-pointer md:col-span-7 rounded-xl overflow-hidden bg-charcoal-950 relative min-h-[340px] flex flex-col justify-end">
+            <div class="arch-photo-frame absolute inset-0">
+              <span class="photo-filename-badge">images/cat-houthaarden.jpg</span>
+              <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 600 360" fill="none"><rect x="140" y="90" width="320" height="170" stroke="#D49A6A" stroke-width="1"/><path d="M300 230 C285 200 295 170 315 150 C310 175 330 190 320 220" stroke="#D49A6A" stroke-width="1.2"/></svg>
+              <img src="images/cat-houthaarden.jpg" alt="Houthaarden" onerror="this.style.opacity='0'" />
+              <div class="absolute inset-0 z-20 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/35 to-transparent"></div>
+            </div>
+            <div class="relative z-20 p-7 sm:p-8 flex items-end justify-between gap-4">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-bronze-400">Authentieke warmte</span>
+                <h3 class="font-serif text-3xl text-white mt-1">Houthaarden</h3>
+                <p class="text-xs text-limestone-200/75 mt-1.5 max-w-md">Strakke liftdeurhaarden en tijdloze inbouwoplossingen met hoog rendement.</p>
+              </div>
+              <span class="text-xs uppercase tracking-[0.15em] text-bronze-400 group-hover:translate-x-1 transition-transform shrink-0">Ontdek &rarr;</span>
+            </div>
+          </div>
+
+          <!-- Kaart 2: Gashaarden -->
+          <div onclick="openConceptModal('Gashaarden', 'Overzicht van moderne gesloten gashaarden met realistisch vlammenspel, afstandsbediening of app-sturing en advies rond gas- of propaanaansluiting.')" class="group cursor-pointer md:col-span-5 rounded-xl overflow-hidden bg-charcoal-950 relative min-h-[340px] flex flex-col justify-end">
+            <div class="arch-photo-frame absolute inset-0">
+              <span class="photo-filename-badge">images/cat-gashaarden.jpg</span>
+              <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 400 360" fill="none"><line x1="80" y1="220" x2="320" y2="220" stroke="#D49A6A" stroke-width="1"/><path d="M130 215 Q150 175 170 215 T210 215 T250 215 T290 215" stroke="#D49A6A" stroke-width="1.2"/></svg>
+              <img src="images/cat-gashaarden.jpg" alt="Gashaarden" onerror="this.style.opacity='0'" />
+              <div class="absolute inset-0 z-20 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/35 to-transparent"></div>
+            </div>
+            <div class="relative z-20 p-7 sm:p-8 flex items-end justify-between gap-4">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-bronze-400">Comfort op 1 klik</span>
+                <h3 class="font-serif text-3xl text-white mt-1">Gashaarden</h3>
+                <p class="text-xs text-limestone-200/75 mt-1.5">Directe sfeer en strak lijnenspel zonder houtopslag.</p>
+              </div>
+              <span class="text-xs uppercase tracking-[0.15em] text-bronze-400 group-hover:translate-x-1 transition-transform shrink-0">Ontdek &rarr;</span>
+            </div>
+          </div>
+
+          <!-- Kaart 3: Kachels & Speksteenkachels -->
+          <div onclick="openConceptModal('Kachels & Speksteenkachels', 'Vrijstaande houtkachels, stille pelletkachels en massieve speksteenkachels met uitleg over warmte-accumulatie en zuinig stoken.')" class="group cursor-pointer md:col-span-4 rounded-xl overflow-hidden bg-charcoal-950 relative min-h-[300px] flex flex-col justify-end">
+            <div class="arch-photo-frame absolute inset-0">
+              <span class="photo-filename-badge">images/cat-kachels-speksteen.jpg</span>
+              <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 360 320" fill="none"><rect x="125" y="75" width="110" height="175" rx="6" stroke="#D49A6A" stroke-width="1"/><rect x="150" y="110" width="60" height="70" stroke="#D49A6A" stroke-width="0.8"/></svg>
+              <img src="images/cat-kachels-speksteen.jpg" alt="Kachels en Speksteenkachels" onerror="this.style.opacity='0'" />
+              <div class="absolute inset-0 z-20 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/35 to-transparent"></div>
+            </div>
+            <div class="relative z-20 p-6 flex items-end justify-between gap-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-bronze-400">Accumulatie &amp; stijl</span>
+                <h3 class="font-serif text-2xl text-white mt-1">Kachels &amp; Speksteen</h3>
+              </div>
+              <span class="text-xs uppercase tracking-[0.15em] text-bronze-400 group-hover:translate-x-1 transition-transform shrink-0">Ontdek &rarr;</span>
+            </div>
+          </div>
+
+          <!-- Kaart 4: Elektrisch & Bio-ethanol -->
+          <div onclick="openConceptModal('Elektrische & Bio-ethanol haarden', 'Ideaal voor woningen zonder schouw: waterdamp-, LED- en bio-ethanol haarden met verrassend realistisch vuurbeeld.')" class="group cursor-pointer md:col-span-4 rounded-xl overflow-hidden bg-charcoal-950 relative min-h-[300px] flex flex-col justify-end">
+            <div class="arch-photo-frame absolute inset-0">
+              <span class="photo-filename-badge">images/cat-elektrisch-bio.jpg</span>
+              <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 360 320" fill="none"><circle cx="180" cy="155" r="70" stroke="#D49A6A" stroke-width="0.8" stroke-dasharray="3 5"/><path d="M180 190 C168 165 178 140 190 125" stroke="#D49A6A" stroke-width="1.2"/></svg>
+              <img src="images/cat-elektrisch-bio.jpg" alt="Elektrische en Bio-ethanol haarden" onerror="this.style.opacity='0'" />
+              <div class="absolute inset-0 z-20 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/35 to-transparent"></div>
+            </div>
+            <div class="relative z-20 p-6 flex items-end justify-between gap-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-bronze-400">Zonder rookkanaal</span>
+                <h3 class="font-serif text-2xl text-white mt-1">Elektrisch &amp; Bio-ethanol</h3>
+              </div>
+              <span class="text-xs uppercase tracking-[0.15em] text-bronze-400 group-hover:translate-x-1 transition-transform shrink-0">Ontdek &rarr;</span>
+            </div>
+          </div>
+
+          <!-- Kaart 5: CV-Haarden HOXTER -->
+          <div onclick="openConceptModal('CV-Haarden HOXTER', 'Gespecialiseerde pagina rond HOXTER watervoerende haarden: koppel de gezelligheid van een houthaard aan uw centrale verwarming en buffervat.')" class="group cursor-pointer md:col-span-4 rounded-xl overflow-hidden bg-charcoal-950 relative min-h-[300px] flex flex-col justify-end">
+            <div class="arch-photo-frame absolute inset-0">
+              <span class="photo-filename-badge">images/cat-cv-hoxter.jpg</span>
+              <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 360 320" fill="none"><rect x="100" y="95" width="160" height="120" stroke="#D49A6A" stroke-width="1"/><path d="M120 240 L240 240" stroke="#D49A6A" stroke-width="1"/></svg>
+              <img src="images/cat-cv-hoxter.jpg" alt="CV-Haarden HOXTER" onerror="this.style.opacity='0'" />
+              <div class="absolute inset-0 z-20 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/35 to-transparent"></div>
+            </div>
+            <div class="relative z-20 p-6 flex items-end justify-between gap-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-bronze-400">Centrale verwarming</span>
+                <h3 class="font-serif text-2xl text-white mt-1">CV-Haarden HOXTER</h3>
+              </div>
+              <span class="text-xs uppercase tracking-[0.15em] text-bronze-400 group-hover:translate-x-1 transition-transform shrink-0">Ontdek &rarr;</span>
+            </div>
+          </div>
+
+          <!-- Kaart 6: Outdoor, Rookkanalen & Oekotube (volledige breedte onderaan) -->
+          <div onclick="openConceptModal('Outdoor, Rookkanalen & Oekotube', 'Gebundeld overzicht van buitenhaarden, dubbelwandige inox rookkanalen, de Oekotube fijnstoffilter, kwaliteitspellets en de Logmatic houtkliever.')" class="group cursor-pointer md:col-span-12 rounded-xl overflow-hidden bg-charcoal-950 relative min-h-[220px] flex flex-col justify-end">
+            <div class="arch-photo-frame absolute inset-0">
+              <span class="photo-filename-badge">images/cat-outdoor-techniek.jpg</span>
+              <svg class="absolute inset-0 w-full h-full opacity-15" viewBox="0 0 1000 240" fill="none"><line x1="0" y1="180" x2="1000" y2="180" stroke="#D49A6A" stroke-width="0.75"/><circle cx="820" cy="110" r="65" stroke="#D49A6A" stroke-width="1"/></svg>
+              <img src="images/cat-outdoor-techniek.jpg" alt="Outdoor haarden, rookkanalen en Oekotube" onerror="this.style.opacity='0'" />
+              <div class="absolute inset-0 z-20 bg-gradient-to-r from-charcoal-950/90 via-charcoal-950/70 to-charcoal-950/30"></div>
+            </div>
+            <div class="relative z-20 p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-bronze-400">Buitenleven &amp; Techniek</span>
+                <h3 class="font-serif text-3xl text-white mt-1">Outdoor, Inox Rookkanalen &amp; Oekotube</h3>
+                <p class="text-xs text-limestone-200/75 mt-1.5 max-w-2xl">Alles voor een veilige afvoer, duurzame fijnstoffiltering, buitenhaarden, pellets en de Logmatic houtkliever.</p>
+              </div>
+              <span class="text-xs uppercase tracking-[0.15em] text-bronze-400 group-hover:translate-x-1 transition-transform shrink-0">Ontdek &rarr;</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. INTERACTIEVE 4-STAPPEN HAARD- & SHOWROOM-WIZARD ==================== -->
+    <section id="wizard" class="py-20 sm:py-28 bg-limestone-200/75 border-y border-charcoal-900/10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-bronze-600 font-semibold mb-3" data-i18n="wizLabel">Persoonlijke Haard-wijzer</p>
+          <h2 data-i18n="wizTitle" class="font-serif text-3xl sm:text-5xl text-charcoal-950">
+            Bereid uw showroombezoek in 1 minuut voor
+          </h2>
+          <p class="text-sm text-charcoal-700 mt-3 max-w-xl mx-auto">
+            Kies uw voorkeuren en voeg optioneel een foto van uw leefruimte toe. Zo kunnen wij in Buizingen meteen gericht advies en een richtprijs voorbereiden.
+          </p>
+        </div>
+
+        <!-- Wizard Card -->
+        <div class="bg-limestone-50 border border-charcoal-900/10 rounded-2xl shadow-xl shadow-charcoal-950/5 p-6 sm:p-10">
+
+          <!-- Voortgangsbalk -->
+          <div id="wizard-progress-wrap" class="mb-8">
+            <div class="flex items-center justify-between text-xs font-medium text-charcoal-700 mb-2.5">
+              <span id="wizard-step-label">Stap 1 van 4 &mdash; Type vuur</span>
+              <span id="wizard-step-pct" class="text-bronze-600">25%</span>
+            </div>
+            <div class="w-full h-1.5 bg-limestone-200 rounded-full overflow-hidden">
+              <div id="wizard-progress-bar" class="h-full bg-bronze-500 transition-all duration-300" style="width: 25%"></div>
+            </div>
+          </div>
+
+          <!-- STAP 1: Type vuur -->
+          <div id="wiz-step-1" class="wizard-step">
+            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal-950 mb-6">Welk type vuur spreekt u het meest aan?</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <button type="button" onclick="selectFuel('Houthaard / houtkachel', this)" class="fuel-opt text-left p-4 rounded-xl border border-charcoal-900/15 hover:border-bronze-500 bg-white transition-all">
+                <div class="font-medium text-charcoal-950 text-sm">Hout</div>
+                <div class="text-xs text-charcoal-700/80 mt-0.5">Authentiek vlammenspel &amp; warmte</div>
+              </button>
+              <button type="button" onclick="selectFuel('Gashaard', this)" class="fuel-opt text-left p-4 rounded-xl border border-charcoal-900/15 hover:border-bronze-500 bg-white transition-all">
+                <div class="font-medium text-charcoal-950 text-sm">Gas</div>
+                <div class="text-xs text-charcoal-700/80 mt-0.5">Direct comfort met afstandsbediening</div>
+              </button>
+              <button type="button" onclick="selectFuel('Pelletkachel', this)" class="fuel-opt text-left p-4 rounded-xl border border-charcoal-900/15 hover:border-bronze-500 bg-white transition-all">
+                <div class="font-medium text-charcoal-950 text-sm">Pellets</div>
+                <div class="text-xs text-charcoal-700/80 mt-0.5">Zuinig, programmeerbaar &amp; automatisch</div>
+              </button>
+              <button type="button" onclick="selectFuel('Speksteenkachel', this)" class="fuel-opt text-left p-4 rounded-xl border border-charcoal-900/15 hover:border-bronze-500 bg-white transition-all">
+                <div class="font-medium text-charcoal-950 text-sm">Speksteen</div>
+                <div class="text-xs text-charcoal-700/80 mt-0.5">Urenlange zachte stralingswarmte</div>
+              </button>
+              <button type="button" onclick="selectFuel('Elektrisch / Bio-ethanol', this)" class="fuel-opt text-left p-4 rounded-xl border border-charcoal-900/15 hover:border-bronze-500 bg-white transition-all">
+                <div class="font-medium text-charcoal-950 text-sm">Elektrisch / Bio-ethanol</div>
+                <div class="text-xs text-charcoal-700/80 mt-0.5">Sfeerhaard zonder schouw</div>
+              </button>
+              <button type="button" onclick="selectFuel('Ik twijfel nog — graag advies', this)" class="fuel-opt text-left p-4 rounded-xl border border-charcoal-900/15 hover:border-bronze-500 bg-white transition-all">
+                <div class="font-medium text-charcoal-950 text-sm">Ik twijfel nog</div>
+                <div class="text-xs text-charcoal-700/80 mt-0.5">Help mij de beste keuze maken</div>
+              </button>
+            </div>
+            <div class="mt-8 flex justify-end">
+              <button type="button" onclick="goWizardStep(2)" class="bg-charcoal-950 hover:bg-bronze-600 text-white text-xs uppercase tracking-[0.15em] font-medium px-6 py-3.5 rounded-lg transition-colors">
+                Volgende stap &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- STAP 2: Woning & rookkanaal -->
+          <div id="wiz-step-2" class="wizard-step hidden">
+            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal-950 mb-6">Vertel iets over uw woning &amp; rookkanaal</h3>
+
+            <p class="text-xs uppercase tracking-[0.16em] text-bronze-600 font-semibold mb-3">Type project</p>
+            <div class="grid grid-cols-2 gap-3.5 mb-6">
+              <button type="button" onclick="selectHouse('Renovatie / bestaande woning', this)" class="house-opt text-left p-4 rounded-xl border border-charcoal-900/15 hover:border-bronze-500 bg-white transition-all">
+                <div class="font-medium text-sm text-charcoal-950">Renovatie</div>
+                <div class="text-xs text-charcoal-700/80 mt-0.5">Bestaande woning</div>
+              </button>
+              <button type="button" onclick="selectHouse('Nieuwbouw', this)" class="house-opt text-left p-4 rounded-xl border border-charcoal-900/15 hover:border-bronze-500 bg-white transition-all">
+                <div class="font-medium text-sm text-charcoal-950">Nieuwbouw</div>
+                <div class="text-xs text-charcoal-700/80 mt-0.5">In opbouw of planningsfase</div>
+              </button>
+            </div>
+
+            <p class="text-xs uppercase tracking-[0.16em] text-bronze-600 font-semibold mb-3">Rookkanaal / schouw</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <button type="button" onclick="selectFlue('Bestaande schouw aanwezig', this)" class="flue-opt text-left p-4 rounded-xl border border-charcoal-900/15 hover:border-bronze-500 bg-white transition-all">
+                <div class="font-medium text-sm text-charcoal-950">Bestaande schouw</div>
+                <div class="text-xs text-charcoal-700/80 mt-0.5">Reeds aanwezig in de ruimte</div>
+              </button>
+              <button type="button" onclick="selectFlue('Nieuw inox rookkanaal nodig', this)" class="flue-opt text-left p-4 rounded-xl border border-charcoal-900/15 hover:border-bronze-500 bg-white transition-all">
+                <div class="font-medium text-sm text-charcoal-950">Nieuw inox kanaal</div>
+                <div class="text-xs text-charcoal-700/80 mt-0.5">Te plaatsen door ons team</div>
+              </button>
+              <button type="button" onclick="selectFlue('Geen schouw mogelijk / gewenst', this)" class="flue-opt text-left p-4 rounded-xl border border-charcoal-900/15 hover:border-bronze-500 bg-white transition-all">
+                <div class="font-medium text-sm text-charcoal-950">Geen schouw</div>
+                <div class="text-xs text-charcoal-700/80 mt-0.5">Elektrisch of bio-ethanol</div>
+              </button>
+            </div>
+
+            <div class="mt-8 flex items-center justify-between">
+              <button type="button" onclick="goWizardStep(1)" class="text-xs uppercase tracking-[0.14em] text-charcoal-700 hover:text-charcoal-950 font-medium px-4 py-3">
+                &larr; Vorige
+              </button>
+              <button type="button" onclick="goWizardStep(3)" class="bg-charcoal-950 hover:bg-bronze-600 text-white text-xs uppercase tracking-[0.15em] font-medium px-6 py-3.5 rounded-lg transition-colors">
+                Volgende stap &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- STAP 3: Foto van leefruimte (live client-side preview) -->
+          <div id="wiz-step-3" class="wizard-step hidden">
+            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal-950 mb-2">Foto van uw leefruimte (optioneel)</h3>
+            <p class="text-sm text-charcoal-700 mb-6">Laad een foto op van de muur of huidige haard. Zo kunnen we direct de mogelijkheden inschatten.</p>
+
+            <label for="room-photo-input" class="block border-2 border-dashed border-charcoal-900/20 hover:border-bronze-500 rounded-xl p-8 text-center cursor-pointer bg-white transition-colors">
+              <input id="room-photo-input" type="file" accept="image/*" class="hidden" onchange="handleRoomPhoto(event)" />
+              <div id="photo-upload-placeholder">
+                <svg class="w-9 h-9 mx-auto text-bronze-500 mb-3" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z"/></svg>
+                <p class="text-sm font-medium text-charcoal-950">Klik om een foto te kiezen vanaf uw gsm of computer</p>
+                <p class="text-xs text-charcoal-700/70 mt-1">JPG of PNG &mdash; blijft in deze demo puur lokaal in uw browser</p>
+              </div>
+              <div id="photo-preview-box" class="hidden">
+                <img id="photo-preview-img" src="" alt="Voorbeeld leefruimte" class="max-h-52 mx-auto rounded-lg shadow-md object-contain" />
+                <p id="photo-preview-name" class="text-xs text-bronze-600 font-medium mt-3"></p>
+              </div>
+            </label>
+
+            <div class="mt-8 flex items-center justify-between">
+              <button type="button" onclick="goWizardStep(2)" class="text-xs uppercase tracking-[0.14em] text-charcoal-700 hover:text-charcoal-950 font-medium px-4 py-3">
+                &larr; Vorige
+              </button>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="goWizardStep(4)" class="text-xs text-charcoal-700 hover:text-charcoal-950 underline underline-offset-4 px-2 py-2">
+                  Stap overslaan
+                </button>
+                <button type="button" onclick="goWizardStep(4)" class="bg-charcoal-950 hover:bg-bronze-600 text-white text-xs uppercase tracking-[0.15em] font-medium px-6 py-3.5 rounded-lg transition-colors">
+                  Volgende stap &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAP 4: Contact & voorkeur -->
+          <form id="wiz-step-4" onsubmit="submitWizard(event)" class="wizard-step hidden">
+            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal-950 mb-6">Hoe mogen wij u verder helpen?</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+              <label class="flex items-center gap-3 p-4 rounded-xl border border-charcoal-900/15 bg-white cursor-pointer has-[:checked]:border-bronze-500 has-[:checked]:bg-bronze-500/5">
+                <input type="radio" name="wizPreference" value="Showroombezoek in Buizingen" checked class="accent-bronze-600" />
+                <div>
+                  <div class="text-sm font-medium text-charcoal-950">Showroombezoek Buizingen</div>
+                  <div class="text-xs text-charcoal-700/80">Persoonlijk gesprek bij de haarden</div>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-4 rounded-xl border border-charcoal-900/15 bg-white cursor-pointer has-[:checked]:border-bronze-500 has-[:checked]:bg-bronze-500/5">
+                <input type="radio" name="wizPreference" value="Eerste richtofferte per e-mail" class="accent-bronze-600" />
+                <div>
+                  <div class="text-sm font-medium text-charcoal-950">Eerste richtofferte</div>
+                  <div class="text-xs text-charcoal-700/80">Oriënterend voorstel via e-mail</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-charcoal-800 mb-1.5">Uw naam *</label>
+                <input id="wiz-name" type="text" required placeholder="bv. Jan Peeters" class="w-full px-4 py-3 rounded-lg border border-charcoal-900/15 bg-white text-sm focus:outline-none focus:border-bronze-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal-800 mb-1.5">Gemeente</label>
+                <input id="wiz-city" type="text" placeholder="bv. Halle, Buizingen, Lennik..." class="w-full px-4 py-3 rounded-lg border border-charcoal-900/15 bg-white text-sm focus:outline-none focus:border-bronze-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal-800 mb-1.5">E-mailadres *</label>
+                <input id="wiz-email" type="email" required placeholder="naam@voorbeeld.be" class="w-full px-4 py-3 rounded-lg border border-charcoal-900/15 bg-white text-sm focus:outline-none focus:border-bronze-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal-800 mb-1.5">Telefoonnummer *</label>
+                <input id="wiz-phone" type="tel" required placeholder="0470 00 00 00" class="w-full px-4 py-3 rounded-lg border border-charcoal-900/15 bg-white text-sm focus:outline-none focus:border-bronze-500" />
+              </div>
+            </div>
+
+            <div class="mt-8 flex items-center justify-between">
+              <button type="button" onclick="goWizardStep(3)" class="text-xs uppercase tracking-[0.14em] text-charcoal-700 hover:text-charcoal-950 font-medium px-4 py-3">
+                &larr; Vorige
+              </button>
+              <button type="submit" class="bg-bronze-500 hover:bg-bronze-600 text-white text-xs uppercase tracking-[0.15em] font-medium px-7 py-3.5 rounded-lg transition-colors shadow-sm">
+                Aanvraag versturen
+              </button>
+            </div>
+          </form>
+
+          <!-- BEVESTIGINGSSCHERM -->
+          <div id="wiz-success" class="hidden text-center py-6">
+            <div class="w-12 h-12 rounded-full bg-bronze-500/15 text-bronze-600 flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+            </div>
+            <h3 class="font-serif text-3xl text-charcoal-950">Bedankt voor uw aanvraag</h3>
+            <p class="text-sm text-charcoal-700 mt-2 max-w-md mx-auto">
+              In de live versie ontvangt Kachels Van den Berge dit volledige dossier direct overzichtelijk per e-mail.
+            </p>
+            <div id="wiz-summary-box" class="mt-6 text-left bg-white border border-charcoal-900/10 rounded-xl p-5 max-w-lg mx-auto text-sm space-y-2 text-charcoal-800"></div>
+            <button type="button" onclick="resetWizard()" class="mt-6 text-xs uppercase tracking-[0.15em] text-bronze-600 hover:text-charcoal-950 font-medium underline underline-offset-4">
+              Nieuwe simulatie starten
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. REALISATIES & OUTLETSHOP ==================== -->
+    <section id="realisaties" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.26em] text-bronze-600 font-semibold mb-3" data-i18n="projLabel">Uit de streek</p>
+            <h2 data-i18n="projTitle" class="font-serif text-3xl sm:text-5xl text-charcoal-950">Recente realisaties</h2>
+          </div>
+          <button onclick="openConceptModal('Alle realisaties', 'Een uitgebreide fotogalerij filterbaar op type haard (hout, gas, speksteen, maatwerk) met echte projecten uit Halle, Buizingen en het Pajottenland.')" class="text-xs uppercase tracking-[0.16em] text-charcoal-900 hover:text-bronze-600 font-medium inline-flex items-center gap-2 transition-colors">
+            <span>Bekijk alle projecten</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+
+        <!-- 3 Realisatiekaarten -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <article onclick="openConceptModal('Project: Moderne houthaard in Halle', 'Detailpagina van deze realisatie met voor- en nafoto\'s, gebruikt toestel, type natuursteen en plaatsingsduur.')" class="group cursor-pointer">
+            <div class="arch-photo-frame rounded-xl aspect-[4/3] mb-4">
+              <span class="photo-filename-badge">images/realisatie-1.jpg</span>
+              <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 400 300" fill="none"><rect x="90" y="80" width="220" height="130" stroke="#D49A6A" stroke-width="1"/></svg>
+              <img src="images/realisatie-1.jpg" alt="Moderne houthaard in Halle" onerror="this.style.opacity='0'" />
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-bronze-600 font-medium">Halle</p>
+            <h3 class="font-serif text-2xl text-charcoal-950 mt-1 group-hover:text-bronze-600 transition-colors">Strakke liftdeur-houthaard</h3>
+            <p class="text-xs text-charcoal-700 mt-1.5 leading-relaxed">Maatwerkomkasting met ingebouwde houtnis en nieuw dubbelwandig inox rookkanaal.</p>
+          </article>
+
+          <article onclick="openConceptModal('Project: Speksteenkachel in Lennik', 'Detailpagina van deze speksteen-accumulatiekachel in Lennik, inclusief uitleg over warmteopslag en verbruik.')" class="group cursor-pointer">
+            <div class="arch-photo-frame rounded-xl aspect-[4/3] mb-4">
+              <span class="photo-filename-badge">images/realisatie-2.jpg</span>
+              <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 400 300" fill="none"><rect x="145" y="55" width="110" height="185" rx="4" stroke="#D49A6A" stroke-width="1"/></svg>
+              <img src="images/realisatie-2.jpg" alt="Speksteenkachel in Lennik" onerror="this.style.opacity='0'" />
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-bronze-600 font-medium">Lennik</p>
+            <h3 class="font-serif text-2xl text-charcoal-950 mt-1 group-hover:text-bronze-600 transition-colors">Massieve speksteenkachel</h3>
+            <p class="text-xs text-charcoal-700 mt-1.5 leading-relaxed">Zachte, langdurige stralingswarmte in een landelijke renovatiewoning.</p>
+          </article>
+
+          <article onclick="openConceptModal('Project: Driezijdige gashaard in Sint-Pieters-Leeuw', 'Detailpagina van deze strakke driezijdige gashaard in Sint-Pieters-Leeuw met zwevend maatwerkmeubel.')" class="group cursor-pointer">
+            <div class="arch-photo-frame rounded-xl aspect-[4/3] mb-4">
+              <span class="photo-filename-badge">images/realisatie-3.jpg</span>
+              <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 400 300" fill="none"><line x1="70" y1="185" x2="330" y2="185" stroke="#D49A6A" stroke-width="1"/><rect x="110" y="95" width="180" height="90" stroke="#D49A6A" stroke-width="0.9"/></svg>
+              <img src="images/realisatie-3.jpg" alt="Strakke gashaard in Sint-Pieters-Leeuw" onerror="this.style.opacity='0'" />
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-bronze-600 font-medium">Sint-Pieters-Leeuw</p>
+            <h3 class="font-serif text-2xl text-charcoal-950 mt-1 group-hover:text-bronze-600 transition-colors">Driezijdige design-gashaard</h3>
+            <p class="text-xs text-charcoal-700 mt-1.5 leading-relaxed">Minimalistische integratie in een zwevend tv- en haardmeubel op maat.</p>
+          </article>
+        </div>
+
+        <!-- OUTLETSHOP BANNER -->
+        <div id="outlet" class="mt-20 rounded-2xl overflow-hidden bg-charcoal-950 text-limestone-100 grid grid-cols-1 lg:grid-cols-12 border border-charcoal-800">
+          <div class="lg:col-span-7 p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+            <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-bronze-400 font-semibold mb-4">
+              <span class="w-2 h-2 rounded-full bg-bronze-400"></span>
+              <span>Outletshop Buizingen</span>
+            </div>
+            <h3 class="font-serif text-3xl sm:text-4xl text-white leading-tight">
+              Toonzaalmodellen aan uitzonderlijke voorwaarden
+            </h3>
+            <p class="text-sm text-limestone-200/75 mt-4 leading-relaxed max-w-lg">
+              Regelmatig vernieuwen wij onze opstellingen in Buizingen. Ontdek onze zorgvuldig onderhouden toonzaalmodellen met directe beschikbaarheid en aantrekkelijke kortingen.
+            </p>
+            <div class="mt-8">
+              <button onclick="openConceptModal('Outletshop — Actuele toonzaalmodellen', 'Een overzichtelijke lijst met actuele toonzaalmodellen inclusief foto, afmetingen, nieuwprijs vs. outletprijs en een directe knop om een model te reserveren.')" class="inline-flex items-center gap-2.5 bg-bronze-500 hover:bg-bronze-400 text-white text-xs uppercase tracking-[0.16em] font-medium px-6 py-3.5 rounded-lg transition-colors">
+                <span>Bekijk actuele outletmodellen</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 arch-photo-frame min-h-[260px]">
+            <span class="photo-filename-badge">images/outlet-haard.jpg</span>
+            <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 400 320" fill="none"><rect x="95" y="70" width="210" height="175" stroke="#D49A6A" stroke-width="1"/><path d="M200 215 C185 185 195 155 215 135" stroke="#D49A6A" stroke-width="1.3"/></svg>
+            <img src="images/outlet-haard.jpg" alt="Outletshop toonzaalmodellen Kachels Van den Berge" onerror="this.style.opacity='0'" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. SLIMME SEIZOENS-ONDERHOUDSMODULE & KENNIS/EPC ==================== -->
+    <section id="onderhoud" class="py-20 sm:py-28 bg-limestone-200/75 border-y border-charcoal-900/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+        <!-- LINKS: Slimme Onderhoudsmodule met Winter/Zomer demo-schakelaar -->
+        <div class="lg:col-span-7 bg-limestone-50 border border-charcoal-900/10 rounded-2xl p-7 sm:p-10 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.24em] text-bronze-600 font-semibold">Service &amp; Onderhoud</p>
+              <h2 class="font-serif text-3xl text-charcoal-950 mt-1">Onderhoud gas- &amp; pelletkachels</h2>
+            </div>
+
+            <!-- Handige Demo-schakelaar voor klantpresentatie -->
+            <div class="flex items-center gap-1 bg-limestone-200 p-1 rounded-lg text-[11px] font-medium">
+              <button id="season-winter-btn" type="button" onclick="setSeasonMode('winter')" class="px-2.5 py-1.5 rounded-md bg-charcoal-950 text-white transition-colors">
+                Winter (okt–mrt)
+              </button>
+              <button id="season-summer-btn" type="button" onclick="setSeasonMode('summer')" class="px-2.5 py-1.5 rounded-md text-charcoal-700 hover:text-charcoal-950 transition-colors">
+                Zomer (apr–sep)
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamische seizoensmelding -->
+          <div id="season-banner" class="rounded-xl p-4 mb-6 bg-charcoal-950 text-limestone-100 text-xs leading-relaxed">
+            <span class="text-bronze-400 font-semibold uppercase tracking-wider block mb-1">Wintermodus actief (oktober t.e.m. maart)</span>
+            Onderhouden vinden uitsluitend plaats van <strong>april t.e.m. september</strong>. Schrijf u hieronder vrijblijvend in op onze <strong>voorrangslijst voor het voorjaar</strong> — wij contacteren u in maart als eerste.
+          </div>
+
+          <!-- Onderhoudsformulier -->
+          <form id="maintenance-form" onsubmit="submitMaintenance(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-charcoal-800 mb-1.5">Type toestel *</label>
+                <select id="maint-type" class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal-900/15 bg-white text-sm focus:outline-none focus:border-bronze-500">
+                  <option>Gashaard / Gaskachel</option>
+                  <option>Pelletkachel</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal-800 mb-1.5">Merk &amp; model</label>
+                <input id="maint-brand" type="text" placeholder="bv. Bellfires, Rika, MCZ..." class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal-900/15 bg-white text-sm focus:outline-none focus:border-bronze-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal-800 mb-1.5">Uw naam *</label>
+                <input id="maint-name" type="text" required placeholder="Uw naam" class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal-900/15 bg-white text-sm focus:outline-none focus:border-bronze-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal-800 mb-1.5">Telefoon of e-mail *</label>
+                <input id="maint-contact" type="text" required placeholder="0470... of e-mail" class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal-900/15 bg-white text-sm focus:outline-none focus:border-bronze-500" />
+              </div>
+            </div>
+            <button id="maint-submit-btn" type="submit" class="w-full sm:w-auto bg-bronze-500 hover:bg-bronze-600 text-white text-xs uppercase tracking-[0.15em] font-medium px-6 py-3.5 rounded-lg transition-colors">
+              Inschrijven op voorrangslijst voorjaar
+            </button>
+          </form>
+
+          <div id="maint-success" class="hidden rounded-xl bg-white border border-bronze-500/30 p-5 text-sm text-charcoal-800">
+            <p class="font-semibold text-charcoal-950">Uw aanvraag werd geregistreerd.</p>
+            <p id="maint-success-text" class="text-xs text-charcoal-700 mt-1"></p>
+            <button type="button" onclick="resetMaintenance()" class="mt-3 text-xs text-bronze-600 underline underline-offset-4">Nog een aanvraag testen</button>
+          </div>
+        </div>
+
+        <!-- RECHTS: 2 Redactionele Kennisblokken (EPC & Oekotube) -->
+        <div id="kennis" class="lg:col-span-5 flex flex-col justify-between gap-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-bronze-600 font-semibold mb-2">Kennis &amp; Regelgeving</p>
+            <h2 class="font-serif text-3xl text-charcoal-950">Helder advies zonder vakjargon</h2>
+          </div>
+
+          <article onclick="openConceptModal('De impact van een hout- of pelletkachel op uw EPC', 'Volledig redactioneel artikel dat duidelijk uitlegt hoe een moderne, gesloten hout- of pelletkachel meespeelt in uw EPC-attest en waarop u moet letten bij renovatie.')" class="group cursor-pointer bg-limestone-50 border border-charcoal-900/10 hover:border-bronze-500/60 rounded-2xl p-6 transition-all">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-bronze-600 font-semibold">EPC &amp; Renovatie</span>
+            <h3 class="font-serif text-2xl text-charcoal-950 mt-2 group-hover:text-bronze-600 transition-colors">
+              De impact van een hout- of pelletkachel op uw EPC
+            </h3>
+            <p class="text-xs text-charcoal-700 mt-2 leading-relaxed">
+              Heeft een moderne haard een positieve of negatieve invloed op uw energiescore? Wij zetten de feiten helder op een rij.
+            </p>
+            <span class="inline-block mt-4 text-xs uppercase tracking-[0.14em] text-charcoal-900 group-hover:text-bronze-600 font-medium">Lees artikel &rarr;</span>
+          </article>
+
+          <article onclick="openConceptModal('Duurzaam stoken & de Oekotube fijnstoffilter', 'Uitleg over de nieuwste evoluties rond Ecodesign-normen, droog stookhout en hoe de elektrostatische Oekotube fijnstoffilter de uitstoot drastisch verlaagt.')" class="group cursor-pointer bg-limestone-50 border border-charcoal-900/10 hover:border-bronze-500/60 rounded-2xl p-6 transition-all">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-bronze-600 font-semibold">Duurzaam Stoken</span>
+            <h3 class="font-serif text-2xl text-charcoal-950 mt-2 group-hover:text-bronze-600 transition-colors">
+              Nieuwe evoluties &amp; de Oekotube fijnstoffilter
+            </h3>
+            <p class="text-xs text-charcoal-700 mt-2 leading-relaxed">
+              Hoe u vandaag al klaar bent voor de strengste milieunormen met slimme verbrandingstechniek en fijnstoffiltering.
+            </p>
+            <span class="inline-block mt-4 text-xs uppercase tracking-[0.14em] text-charcoal-900 group-hover:text-bronze-600 font-medium">Lees artikel &rarr;</span>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 9. SHOWROOM BUIZINGEN & CONTACT ==================== -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+          <!-- Showroomfoto -->
+          <div class="lg:col-span-6">
+            <div class="arch-photo-frame rounded-2xl aspect-[4/3] shadow-xl shadow-charcoal-950/10">
+              <span class="photo-filename-badge">images/showroom-buizingen.jpg</span>
+              <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 500 380" fill="none">
+                <rect x="60" y="70" width="380" height="240" stroke="#D49A6A" stroke-width="1"/>
+                <line x1="60" y1="260" x2="440" y2="260" stroke="#D49A6A" stroke-width="0.8"/>
+              </svg>
+              <img src="images/showroom-buizingen.jpg" alt="Showroom Kachels Van den Berge op de Alsembergsesteenweg in Buizingen" onerror="this.style.opacity='0'" />
+            </div>
+          </div>
+
+          <!-- Contactgegevens & Openingsuren -->
+          <div class="lg:col-span-6 lg:pl-6">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-bronze-600 font-semibold mb-3">Bezoek onze toonzaal</p>
+            <h2 class="font-serif text-3xl sm:text-5xl text-charcoal-950 leading-tight">
+              Welkom in Buizingen
+            </h2>
+            <p class="text-sm text-charcoal-700 mt-4 leading-relaxed">
+              Breng gerust uw bouwplan of enkele foto's van uw leefruimte mee. Wij nemen graag de tijd om samen de juiste haard of kachel te kiezen.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-charcoal-900/10 pt-7 text-sm">
+              <div class="space-y-2.5">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-bronze-600 font-semibold">Adres &amp; Contact</p>
+                <p class="text-charcoal-950 font-medium">Alsembergsesteenweg 23<br/>1501 Buizingen</p>
+                <p><a href="tel:023568086" class="text-charcoal-800 hover:text-bronze-600 transition-colors">02/356.80.86</a></p>
+                <p><a href="mailto:info@kachelsvandenberge.be" class="text-charcoal-800 hover:text-bronze-600 transition-colors">info@kachelsvandenberge.be</a></p>
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-bronze-600 font-semibold">Openingsuren</p>
+                <div class="text-xs text-charcoal-700 space-y-1.5">
+                  <div class="flex justify-between gap-4"><span>Di – Vr</span><span class="font-medium text-charcoal-950">10:00 – 12:00 &amp; 13:30 – 18:00</span></div>
+                  <div class="flex justify-between gap-4"><span>Zaterdag</span><span class="font-medium text-charcoal-950">10:00 – 17:00</span></div>
+                  <div class="flex justify-between gap-4"><span>Zo &amp; Ma</span><span class="text-charcoal-700/70">Gesloten</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="https://maps.google.com/?q=Alsembergsesteenweg+23,+1501+Buizingen" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-charcoal-950 hover:bg-bronze-600 text-white text-xs uppercase tracking-[0.15em] font-medium px-6 py-3.5 rounded-lg transition-colors">
+                <span>Plan route via Google Maps</span>
+                <span>&rarr;</span>
+              </a>
+              <a href="#wizard" class="inline-flex items-center gap-2 border border-charcoal-900/20 hover:border-bronze-500 text-charcoal-900 text-xs uppercase tracking-[0.15em] font-medium px-6 py-3.5 rounded-lg transition-colors">
+                Afspraak aanvragen
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 10. KLASSEVOLLE FOOTER (4 KOLOMMEN, CORRECTE BV-VERMELDING) ==================== -->
+  <footer class="bg-charcoal-950 text-limestone-200/80 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        <!-- Kolom 1: Merk & Adres -->
+        <div>
+          <span class="font-serif text-xl tracking-[0.14em] text-white font-semibold block">KACHELS VAN DEN BERGE</span>
+          <span class="text-[10px] tracking-[0.3em] uppercase text-bronze-400 block mt-1">Buizingen</span>
+          <p class="text-xs leading-relaxed mt-5 text-limestone-200/65">
+            Alsembergsesteenweg 23<br/>
+            1501 Buizingen, België<br/>
+            Tel: 02/356.80.86
+          </p>
+        </div>
+
+        <!-- Kolom 2: Collectie -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.22em] text-bronze-400 font-semibold mb-4">Collectie</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><button onclick="openConceptModal('Houthaarden', 'Volledig overzicht van inbouw- en vrijstaande houthaarden.')" class="hover:text-white transition-colors">Houthaarden</button></li>
+            <li><button onclick="openConceptModal('Gashaarden', 'Collectie gesloten gashaarden met moderne bediening.')" class="hover:text-white transition-colors">Gashaarden</button></li>
+            <li><button onclick="openConceptModal('Speksteenkachels', 'Accumulerende speksteenkachels voor langdurige warmte.')" class="hover:text-white transition-colors">Kachels &amp; Speksteenkachels</button></li>
+            <li><button onclick="openConceptModal('CV-Haarden HOXTER', 'HOXTER watervoerende haarden op centrale verwarming.')" class="hover:text-white transition-colors">CV-Haarden HOXTER</button></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Diensten & Info -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.22em] text-bronze-400 font-semibold mb-4">Diensten &amp; Info</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#onderhoud" class="hover:text-white transition-colors">Onderhoud gas &amp; pellets</a></li>
+            <li><a href="#outlet" class="hover:text-white transition-colors">Outletshop toonzaalmodellen</a></li>
+            <li><a href="#kennis" class="hover:text-white transition-colors">EPC &amp; Duurzaam stoken</a></li>
+            <li><button onclick="openConceptModal('Privacyverklaring', 'Volledige GDPR-conforme privacyverklaring en cookiebeleid voor Kachels Van den Berge BV.')" class="hover:text-white transition-colors">Privacyverklaring</button></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 4: Contact & Socials -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.22em] text-bronze-400 font-semibold mb-4">Volg ons</h4>
+          <p class="text-xs text-limestone-200/65 leading-relaxed mb-4">
+            Inspiratie en recente realisaties uit onze showroom en bij klanten in de streek.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#contact" aria-label="Facebook" class="px-3.5 py-2 rounded-lg border border-white/15 hover:border-bronze-400 text-xs text-limestone-100 hover:text-white transition-colors">Facebook</a>
+            <a href="#contact" aria-label="Instagram" class="px-3.5 py-2 rounded-lg border border-white/15 hover:border-bronze-400 text-xs text-limestone-100 hover:text-white transition-colors">Instagram</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Juridische onderbalk (correct: BV i.p.v. BVBA, geen Google Sites) -->
+      <div class="mt-14 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-limestone-200/50">
+        <p>&copy; 2026 Kachels Van den Berge BV &mdash; Alle rechten voorbehouden.</p>
+        <p>Herontwerp Concept-prototype &bull; Buizingen</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CONCEPT-VOORVERTONING MODAL (GEEN DODE LINKS) ==================== -->
+  <div id="concept-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal-950/75 backdrop-blur-sm">
+    <div class="bg-limestone-50 border border-charcoal-900/15 rounded-2xl max-w-lg w-full p-7 sm:p-8 shadow-2xl relative">
+      <button onclick="closeConceptModal()" aria-label="Sluiten" class="absolute top-5 right-5 p-2 text-charcoal-700 hover:text-charcoal-950 rounded-lg transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+
+      <span class="inline-block text-[10px] uppercase tracking-[0.24em] text-bronze-600 font-semibold bg-bronze-500/10 px-3 py-1 rounded-full">
+        Concept-voorvertoning
+      </span>
+      <h3 id="modal-title" class="font-serif text-3xl text-charcoal-950 mt-4 leading-snug"></h3>
+      <p id="modal-desc" class="text-sm text-charcoal-700 mt-3 leading-relaxed"></p>
+
+      <div class="mt-5 p-4 rounded-xl bg-limestone-200/70 border border-charcoal-900/10 text-xs text-charcoal-800 space-y-1.5">
+        <p class="font-semibold text-charcoal-950">Wat we op deze subpagina uitwerken na goedkeuring:</p>
+        <p>&bull; Overzicht van uw merken, modellen &amp; technische fiches</p>
+        <p>&bull; Sfeerfoto's en realisaties uit de regio</p>
+        <p>&bull; Directe offerte- of afspraakknop gekoppeld aan uw mailbox</p>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-end">
+        <button onclick="closeConceptModal()" class="px-5 py-2.5 rounded-lg border border-charcoal-900/20 text-xs uppercase tracking-[0.14em] font-medium text-charcoal-800 hover:text-charcoal-950 transition-colors">
+          Sluiten
+        </button>
+        <a href="#wizard" onclick="closeConceptModal()" class="px-5 py-2.5 rounded-lg bg-bronze-500 hover:bg-bronze-600 text-white text-xs uppercase tracking-[0.14em] font-medium text-center transition-colors">
+          Direct een vraag stellen
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SUBTIEL ZWEVEND SCHAKELAARTJE: FOTO-LABELS TONEN ==================== -->
+  <div class="fixed bottom-4 left-4 z-40">
+    <button id="photo-label-toggle" onclick="togglePhotoLabels()" type="button" class="flex items-center gap-2 bg-charcoal-950/90 hover:bg-charcoal-900 text-limestone-200 border border-white/15 backdrop-blur-md text-[11px] font-medium px-3.5 py-2 rounded-full shadow-lg transition-all">
+      <span id="photo-label-dot" class="w-2 h-2 rounded-full bg-limestone-200/40"></span>
+      <span>Foto-labels tonen</span>
+    </button>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGICA ==================== -->
+  <script>
+    // 1. Foto-labels schakelaar (voor ontwikkelaar tijdens voorbereiding)
+    function togglePhotoLabels() {
+      const active = document.body.classList.toggle('show-photo-labels');
+      const dot = document.getElementById('photo-label-dot');
+      dot.classList.toggle('bg-bronze-400', active);
+      dot.classList.toggle('bg-limestone-200/40', !active);
+    }
+
+    // 2. Mobiel menu
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // 3. Concept-voorvertoning Modal
+    function openConceptModal(title, desc) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('concept-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeConceptModal() {
+      document.getElementById('concept-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Sluit modal bij klik op achtergrond of Escape
+    document.getElementById('concept-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeConceptModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeConceptModal();
+    });
+
+    // 4. Taalschakelaar NL / FR (kernkoppen & navigatie)
+    const translations = {
+      nl: {
+        topNotice: 'Showroom Buizingen open van dinsdag t.e.m. zaterdag \u00A0•\u00A0 Onderhoud gas- & pelletkachels: april t.e.m. september',
+        navCollection: 'Collectie',
+        navServices: 'Diensten',
+        navProjects: 'Realisaties',
+        navOutlet: 'Outlet',
+        navShowroom: 'Showroom',
+        navCta: 'Afspraak maken',
+        megaCol1: 'Vuur & Sfeer',
+        megaCol2: 'Kachels & Rendement',
+        megaCol3: 'Buiten & Techniek',
+        heroLabel: 'Showroom Buizingen \u00A0•\u00A0 Sinds generaties vakmanschap',
+        heroTitle: 'Tijdloze warmte, op maat van uw interieur.',
+        heroDesc: 'Van minimalistische hout- en gashaarden tot accumulerende speksteenkachels en HOXTER CV-haarden. Wij begeleiden uw project van eerste schets en rookkanaal tot piekfijne oplevering.',
+        heroBtn1: 'Stel uw droomhaard samen',
+        heroBtn2: 'Verken de collectie',
+        colLabel: 'Onze Collectie',
+        colTitle: 'Vuurarchitectuur voor elke woonstijl',
+        wizLabel: 'Persoonlijke Haard-wijzer',
+        wizTitle: 'Bereid uw showroombezoek in 1 minuut voor',
+        projLabel: 'Uit de streek',
+        projTitle: 'Recente realisaties'
+      },
+      fr: {
+        topNotice: 'Showroom Buizingen ouvert du mardi au samedi \u00A0•\u00A0 Entretien gaz & pellets : d’avril à septembre',
+        navCollection: 'Collection',
+        navServices: 'Services',
+        navProjects: 'Réalisations',
+        navOutlet: 'Outlet',
+        navShowroom: 'Showroom',
+        navCta: 'Prendre rendez-vous',
+        megaCol1: 'Feu & Ambiance',
+        megaCol2: 'Poêles & Rendement',
+        megaCol3: 'Extérieur & Technique',
+        heroLabel: 'Showroom Buizingen \u00A0•\u00A0 Savoir-faire depuis des générations',
+        heroTitle: 'La chaleur intemporelle, sur mesure pour votre intérieur.',
+        heroDesc: 'Des foyers bois et gaz minimalistes aux poêles en pierre ollaire et foyers hydro HOXTER. Nous vous accompagnons de la première esquisse jusqu’à l’installation complète.',
+        heroBtn1: 'Configurer votre foyer',
+        heroBtn2: 'Explorer la collection',
+        colLabel: 'Notre Collection',
+        colTitle: 'L’architecture du feu pour chaque intérieur',
+        wizLabel: 'Guide Foyer Personnel',
+        wizTitle: 'Préparez votre visite au showroom en 1 minute',
+        projLabel: 'Dans la région',
+        projTitle: 'Réalisations récentes'
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.documentElement.lang = lang;
+
+      // Update actieve knoppen (desktop + mobiel)
+      ['', '-m'].forEach(suffix => {
+        const nlBtn = document.getElementById('lang-nl' + suffix);
+        const frBtn = document.getElementById('lang-fr' + suffix);
+        if (lang === 'nl') {
+          nlBtn.className = 'px-2.5 py-1 rounded-full bg-charcoal-950 text-white transition-colors';
+          frBtn.className = 'px-2.5 py-1 rounded-full text-charcoal-700 hover:text-charcoal-950 transition-colors';
+        } else {
+          frBtn.className = 'px-2.5 py-1 rounded-full bg-charcoal-950 text-white transition-colors';
+          nlBtn.className = 'px-2.5 py-1 rounded-full text-charcoal-700 hover:text-charcoal-950 transition-colors';
+        }
+      });
+    }
+
+    // 5. Interactieve 4-Stappen Haard-Wizard
+    const wizardState = {
+      fuel: 'Nog niet gekozen',
+      house: 'Renovatie / bestaande woning',
+      flue: 'Bestaande schouw aanwezig',
+      photoName: 'Geen foto toegevoegd'
+    };
+
+    const stepLabels = {
+      1: 'Stap 1 van 4 \u2014 Type vuur',
+      2: 'Stap 2 van 4 \u2014 Woning & rookkanaal',
+      3: 'Stap 3 van 4 \u2014 Foto leefruimte',
+      4: 'Stap 4 van 4 \u2014 Contact & voorkeur'
+    };
+
+    function highlightSelection(selector, btn) {
+      document.querySelectorAll(selector).forEach(el => {
+        el.classList.remove('border-bronze-500', 'ring-1', 'ring-bronze-500', 'bg-bronze-500/5');
+        el.classList.add('border-charcoal-900/15', 'bg-white');
+      });
+      btn.classList.remove('border-charcoal-900/15', 'bg-white');
+      btn.classList.add('border-bronze-500', 'ring-1', 'ring-bronze-500', 'bg-bronze-500/5');
+    }
+
+    function selectFuel(val, btn) {
+      wizardState.fuel = val;
+      highlightSelection('.fuel-opt', btn);
+    }
+
+    function selectHouse(val, btn) {
+      wizardState.house = val;
+      highlightSelection('.house-opt', btn);
+    }
+
+    function selectFlue(val, btn) {
+      wizardState.flue = val;
+      highlightSelection('.flue-opt', btn);
+    }
+
+    function handleRoomPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      wizardState.photoName = file.name;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        document.getElementById('photo-preview-img').src = ev.target.result;
+        document.getElementById('photo-preview-name').textContent = 'Geselecteerd: ' + file.name;
+        document.getElementById('photo-upload-placeholder').classList.add('hidden');
+        document.getElementById('photo-preview-box').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function goWizardStep(step) {
+      document.querySelectorAll('.wizard-step').forEach(el => el.classList.add('hidden'));
+      document.getElementById('wiz-step-' + step).classList.remove('hidden');
+      const pct = step * 25;
+      document.getElementById('wizard-progress-bar').style.width = pct + '%';
+      document.getElementById('wizard-step-label').textContent = stepLabels[step];
+      document.getElementById('wizard-step-pct').textContent = pct + '%';
+    }
+
+    function submitWizard(e) {
+      e.preventDefault();
+      const pref = document.querySelector('input[name="wizPreference"]:checked').value;
+      const name = document.getElementById('wiz-name').value;
+      const city = document.getElementById('wiz-city').value || 'Niet opgegeven';
+      const email = document.getElementById('wiz-email').value;
+      const phone = document.getElementById('wiz-phone').value;
+
+      document.getElementById('wiz-step-4').classList.add('hidden');
+      document.getElementById('wizard-progress-wrap').classList.add('hidden');
+      document.getElementById('wiz-success').classList.remove('hidden');
+
+      document.getElementById('wiz-summary-box').innerHTML = `
+        <div><span class="text-charcoal-700">Naam:</span> <strong class="text-charcoal-950">${name}</strong> (${city})</div>
+        <div><span class="text-charcoal-700">Contact:</span> ${email} &bull; ${phone}</div>
+        <div class="pt-2 border-t border-charcoal-900/10"><span class="text-charcoal-700">Type vuur:</span> <strong class="text-charcoal-950">${wizardState.fuel}</strong></div>
+        <div><span class="text-charcoal-700">Woning &amp; schouw:</span> ${wizardState.house} &bull; ${wizardState.flue}</div>
+        <div><span class="text-charcoal-700">Foto leefruimte:</span> ${wizardState.photoName}</div>
+        <div><span class="text-charcoal-700">Voorkeur:</span> <strong class="text-bronze-600">${pref}</strong></div>
+      `;
+    }
+
+    function resetWizard() {
+      document.getElementById('wiz-success').classList.add('hidden');
+      document.getElementById('wizard-progress-wrap').classList.remove('hidden');
+      document.getElementById('wiz-step-4').reset();
+      goWizardStep(1);
+    }
+
+    // 6. Slimme Seizoens-Onderhoudsmodule (Winter vs. Zomer demo)
+    let currentSeason = 'winter';
+
+    function setSeasonMode(mode) {
+      currentSeason = mode;
+      const wBtn = document.getElementById('season-winter-btn');
+      const sBtn = document.getElementById('season-summer-btn');
+      const banner = document.getElementById('season-banner');
+      const submitBtn = document.getElementById('maint-submit-btn');
+
+      if (mode === 'winter') {
+        wBtn.className = 'px-2.5 py-1.5 rounded-md bg-charcoal-950 text-white transition-colors';
+        sBtn.className = 'px-2.5 py-1.5 rounded-md text-charcoal-700 hover:text-charcoal-950 transition-colors';
+        banner.className = 'rounded-xl p-4 mb-6 bg-charcoal-950 text-limestone-100 text-xs leading-relaxed';
+        banner.innerHTML = `<span class="text-bronze-400 font-semibold uppercase tracking-wider block mb-1">Wintermodus actief (oktober t.e.m. maart)</span>Onderhouden vinden uitsluitend plaats van <strong>april t.e.m. september</strong>. Schrijf u hieronder vrijblijvend in op onze <strong>voorrangslijst voor het voorjaar</strong> — wij contacteren u in maart als eerste.`;
+        submitBtn.textContent = 'Inschrijven op voorrangslijst voorjaar';
+      } else {
+        sBtn.className = 'px-2.5 py-1.5 rounded-md bg-bronze-500 text-white transition-colors';
+        wBtn.className = 'px-2.5 py-1.5 rounded-md text-charcoal-700 hover:text-charcoal-950 transition-colors';
+        banner.className = 'rounded-xl p-4 mb-6 bg-bronze-500/15 border border-bronze-500/30 text-charcoal-950 text-xs leading-relaxed';
+        banner.innerHTML = `<span class="text-bronze-600 font-semibold uppercase tracking-wider block mb-1">Zomermodus actief (april t.e.m. september)</span>De onderhoudsagenda is momenteel <strong>open</strong>. Vul uw gegevens in en wij stellen binnen 2 werkdagen een concrete datum voor.`;
+        submitBtn.textContent = 'Onderhoudsafspraak aanvragen';
+      }
+    }
+
+    function submitMaintenance(e) {
+      e.preventDefault();
+      const type = document.getElementById('maint-type').value;
+      const name = document.getElementById('maint-name').value;
+      document.getElementById('maintenance-form').classList.add('hidden');
+      document.getElementById('maint-success').classList.remove('hidden');
+      document.getElementById('maint-success-text').textContent =
+        currentSeason === 'winter'
+          ? `Bedankt ${name}. Uw ${type.toLowerCase()} staat op onze voorrangslijst voor het voorjaar (start vanaf april).`
+          : `Bedankt ${name}. We nemen spoedig contact op om het onderhoud van uw ${type.toLowerCase()} in te plannen.`;
+    }
+
+    function resetMaintenance() {
+      document.getElementById('maintenance-form').reset();
+      document.getElementById('maintenance-form').classList.remove('hidden');
+      document.getElementById('maint-success').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
